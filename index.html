@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Age Calculator</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f4f7fc;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+.container{
+    background:#fff;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    width:400px;
+    text-align:center;
+}
+
+h1{
+    color:#333;
+    margin-bottom:20px;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border:1px solid #ccc;
+    border-radius:8px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    background:#007bff;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+button:hover{
+    background:#0056b3;
+}
+
+.result{
+    margin-top:20px;
+    font-size:18px;
+    font-weight:bold;
+    color:#28a745;
+}
+
+.footer{
+    margin-top:25px;
+    font-size:14px;
+    color:#555;
+}
+
+.digital-btn{
+    display:inline-block;
+    margin-top:15px;
+    padding:10px 15px;
+    background:#ff5722;
+    color:white;
+    text-decoration:none;
+    border-radius:8px;
+}
+
+.digital-btn:hover{
+    background:#e64a19;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Age Calculator</h1>
+
+    <input type="date" id="dob">
+
+    <button onclick="calculateAge()">Calculate Age</button>
+
+    <div class="result" id="result"></div>
+
+    <a class="digital-btn"
+       href="https://digitalheroesco.com"
+       target="_blank">
+       Built for Digital Heroes
+    </a>
+
+    <div class="footer">
+        <p><strong>Name:</strong> Vinal Gol</p>
+        <p><strong>Email:</strong> vinalgol17@gmail.com</p>
+    </div>
+
+</div>
+
+<script>
+function calculateAge() {
+
+    let dob = document.getElementById("dob").value;
+
+    if(!dob){
+        document.getElementById("result").innerHTML =
+        "Please select your birth date.";
+        return;
+    }
+
+    let birthDate = new Date(dob);
+    let today = new Date();
+
+    let years = today.getFullYear() - birthDate.getFullYear();
+    let months = today.getMonth() - birthDate.getMonth();
+    let days = today.getDate() - birthDate.getDate();
+
+    if(days < 0){
+        months--;
+        let lastMonth = new Date(
+            today.getFullYear(),
+            today.getMonth(),
+            0
+        );
+        days += lastMonth.getDate();
+    }
+
+    if(months < 0){
+        years--;
+        months += 12;
+    }
+
+    document.getElementById("result").innerHTML =
+    `You are ${years} Years, ${months} Months, ${days} Days old.`;
+}
+</script>
+
+</body>
+</html>
