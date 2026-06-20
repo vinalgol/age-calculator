@@ -1,103 +1,201 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Age Calculator</title>
+<title>Age Calculator | Vinal Gol</title>
 
 <style>
 *{
     margin:0;
     padding:0;
     box-sizing:border-box;
-    font-family:Arial,sans-serif;
+    font-family:Arial, sans-serif;
 }
 
 body{
-    background:#f4f7fc;
-    display:flex;
-    justify-content:center;
-    align-items:center;
     min-height:100vh;
+    background:linear-gradient(135deg,#667eea,#764ba2);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
 }
 
+/* Header */
+.header{
+    position:absolute;
+    top:20px;
+    text-align:center;
+    color:white;
+}
+
+.header h1{
+    font-size:32px;
+    margin-bottom:5px;
+}
+
+.header p{
+    font-size:15px;
+    opacity:0.9;
+}
+
+/* Main Card */
 .container{
-    background:#fff;
-    padding:30px;
-    border-radius:15px;
-    box-shadow:0 5px 15px rgba(0,0,0,0.1);
-    width:400px;
+    background:rgba(255,255,255,0.95);
+    backdrop-filter:blur(10px);
+    padding:35px;
+    border-radius:20px;
+    box-shadow:0 15px 35px rgba(0,0,0,0.25);
+    width:420px;
+    max-width:100%;
     text-align:center;
 }
 
-h1{
+.container h2{
     color:#333;
     margin-bottom:20px;
+    font-size:38px;
 }
 
 input{
     width:100%;
-    padding:12px;
-    margin:10px 0;
+    padding:14px;
     border:1px solid #ccc;
-    border-radius:8px;
+    border-radius:10px;
+    font-size:16px;
+    margin-bottom:15px;
 }
 
-button{
+.calc-btn{
     width:100%;
-    padding:12px;
+    padding:14px;
+    border:none;
+    border-radius:10px;
     background:#007bff;
     color:white;
-    border:none;
-    border-radius:8px;
+    font-size:17px;
     cursor:pointer;
-    font-size:16px;
+    transition:0.3s;
 }
 
-button:hover{
+.calc-btn:hover{
     background:#0056b3;
 }
 
 .result{
     margin-top:20px;
-    font-size:18px;
+    font-size:22px;
     font-weight:bold;
     color:#28a745;
 }
 
-.footer{
-    margin-top:25px;
-    font-size:14px;
-    color:#555;
+/* Features */
+.features{
+    margin-top:20px;
+    text-align:left;
+    background:#f8f9fa;
+    padding:15px;
+    border-radius:10px;
 }
 
+.features h3{
+    margin-bottom:10px;
+    color:#333;
+}
+
+.features p{
+    color:#555;
+    margin:5px 0;
+}
+
+/* Digital Heroes Button */
 .digital-btn{
     display:inline-block;
-    margin-top:15px;
-    padding:10px 15px;
+    margin-top:20px;
+    padding:12px 20px;
     background:#ff5722;
     color:white;
     text-decoration:none;
-    border-radius:8px;
+    border-radius:10px;
+    font-weight:bold;
+    transition:0.3s;
 }
 
 .digital-btn:hover{
     background:#e64a19;
+}
+
+/* Contact */
+.footer{
+    margin-top:20px;
+    padding-top:15px;
+    border-top:1px solid #ddd;
+}
+
+.footer p{
+    margin:5px 0;
+    color:#444;
+}
+
+/* Footer */
+.footer-bottom{
+    position:absolute;
+    bottom:15px;
+    text-align:center;
+    color:white;
+    font-size:14px;
+}
+
+@media(max-width:500px){
+
+.container{
+    padding:25px;
+}
+
+.container h2{
+    font-size:30px;
+}
+
+.header h1{
+    font-size:24px;
+}
+
+.result{
+    font-size:18px;
+}
 }
 </style>
 </head>
 
 <body>
 
+<header class="header">
+    <h1> Age Calculator Tool</h1>
+    <p>Calculate Your Exact Age Instantly</p>
+</header>
+
 <div class="container">
 
-    <h1>Age Calculator</h1>
+    <h2>Age Calculator</h2>
 
     <input type="date" id="dob">
 
-    <button onclick="calculateAge()">Calculate Age</button>
+    <button class="calc-btn" onclick="calculateAge()">
+        Calculate Age
+    </button>
 
     <div class="result" id="result"></div>
+
+    <div class="features">
+        <h3> Features</h3>
+        <p>✔ Exact Age Calculation</p>
+        <p>✔ Years, Months & Days</p>
+        <p>✔ Responsive Design</p>
+        <p>✔ Fast & Accurate Results</p>
+    </div>
 
     <a class="digital-btn"
        href="https://digitalheroesco.com"
@@ -112,14 +210,19 @@ button:hover{
 
 </div>
 
+<footer class="footer-bottom">
+    © 2025 Vinal Gol | Web Developer
+</footer>
+
 <script>
-function calculateAge() {
+
+function calculateAge(){
 
     let dob = document.getElementById("dob").value;
 
     if(!dob){
         document.getElementById("result").innerHTML =
-        "Please select your birth date.";
+        "⚠ Please select your birth date.";
         return;
     }
 
@@ -146,9 +249,11 @@ function calculateAge() {
     }
 
     document.getElementById("result").innerHTML =
-    `You are ${years} Years, ${months} Months, ${days} Days old.`;
+    `🎉 You are ${years} Years, ${months} Months, ${days} Days old.`;
 }
+
 </script>
 
 </body>
 </html>
+
